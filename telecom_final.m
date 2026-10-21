@@ -1,8 +1,8 @@
-% Emmanouilidis Emmanouil 
-% AM: 03119435  -> 4 + 3 + 5 = 12 -> 1 + 2 = 3
+% Emmanouilidis Emmanouil
+% Student-specific parameter: fm = 3 kHz
 %----------------------------
-% Litsos Ioannis 
-% AM: 03119135  -> 1 + 3 + 5 = 9 
+% Litsos Ioannis
+% Student-specific parameter: fm = 9 kHz
 %----------------------------
 
 %Group: 80 
