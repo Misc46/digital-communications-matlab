@@ -1,129 +1,74 @@
-# Digital Communications — MATLAB
+# Starlink LEO Digital Communications Learning Model (MATLAB)
 
-MATLAB simulations of fundamental digital communication systems, including signal sampling, quantization, line coding, digital modulation, AWGN channels, BER analysis, and end-to-end text/audio transmission.
+An upgraded, modular MATLAB learning model built from [johnskop7/digital-communications-matlab](https://github.com/johnskop7/digital-communications-matlab) and redesigned as a **Starlink-inspired Ku-band LEO satellite downlink laboratory**.
 
-This project was developed for the **Introduction to Telecommunications** course at the **School of Electrical and Computer Engineering, National Technical University of Athens (NTUA)** during the 2021–22 academic year.
+## Key Features & Upgrades
 
-> **Collaborative coursework:** this repository is a portfolio fork of the original team repository, [emsquared2/Telecommunications-NTUA](https://github.com/emsquared2/Telecommunications-NTUA).
+| Subsystem | Original Coursework Repo | Starlink Learning Model (`src/starlink/`) |
+|---|---|---|
+| **Architecture** | Monolithic 726-line script with hardcoded paths/SNRs | Modular pipeline (`config -> link_budget -> source_encode -> transceive -> source_decode -> plot`) + 3-tab Interactive UI |
+| **Input Modalities** | Text (`rice_odd.txt`) and Audio (`soundfile1_lab2.wav`) | **Images** (`.png`/`.jpg`/`.tif`), **Sound** (`.wav` bipolar PCM), **Text** (`.txt` / inline), and **Video** (`.mp4`/`.avi`/`.mov`) |
+| **Modulation Freedom** | Fixed symbol-rate QPSK / basic plots | **12 Modulation Schemes & Orders**: `BPSK`, `QPSK`, `8-PSK`, `16-PSK`, `16-APSK`, `32-APSK`, `16-QAM`, `64-QAM`, `256-QAM`, `2-PAM`, `4-PAM`, `8-PAM` |
+| **Channel Coding** | None (uncoded) | **DVB-S2 LDPC** (`dvbs2ldpc`, $N = 64{,}800$, rates $1/4$ to $9/10$) with soft-LLR belief-propagation decoding + Uncoded mode |
+| **Pulse Shaping** | None (1 sample/symbol) | **Root-Raised Cosine (RRC)** TX pulse shaping & RX matched filtering ($\alpha = 0.25$) |
+| **Satellite Channel** | Fixed `awgn(..., 5)` / `15` | Variable **Distance (`distance_km`)** with LEO geometry, FSPL (`fspl`), slant-path atmospheric loss, and variable **Excess Noise (`noise_dB`)** |
+| **Graphs & Telemetry** | Scatterplots & static dumps | **I/Q Eye Diagram** + Eye Opening %, **Dual-Axis BER & SNR** Distance/Noise sweeps, **All-Modulation BER vs SNR & Throughput Tradeoff**, **Constellation + EVM + Measured SNR**, **RRC PSD Spectrum**, **Starlink ACM Recommendation**, and reconstructed payloads |
 
-## Project Overview
+> The original coursework files (`telecom_final.m`, `src/ioannis_litsos_implementation.m`, `Docs/`, and `Output/Ioannis/`) are preserved intact for reference.
 
-The coursework follows a basic digital-communications pipeline from source signals to noisy-channel transmission and reconstruction.
+---
 
-### Part 1 — Sampling and spectral analysis
-- Sampling of triangular and sinusoidal signals at different sampling frequencies
-- Comparison of sampling rates
-- Fourier-domain analysis using the FFT
+## Project Structure
 
-### Part 2 — Quantization and line coding
-- Uniform mid-riser quantization
-- Gray-code representation
-- Quantization-error statistics
-- Quantization SNR
-- Polar RZ line coding
-
-### Part 3 — Digital modulation and AWGN
-- BPSK
-- QPSK
-- 8-PSK
-- B-PAM
-- Constellation diagrams
-- Additive white Gaussian noise (AWGN)
-- Theoretical and empirical bit-error-rate (BER) analysis using Monte Carlo simulation
-
-### Part 4 — Text transmission
-A text file is converted to a bit stream, quantized, modulated using QPSK, transmitted through an AWGN channel, demodulated, and reconstructed.
-
-The experiments compare reconstruction at **5 dB** and **15 dB**, demonstrating the effect of channel noise on the recovered text.
-
-### Part 5 — Audio transmission
-A 44.1 kHz audio signal is quantized and transmitted using QPSK through an AWGN channel. The reconstructed audio is compared at **4 dB** and **14 dB**.
-
-## Team and Attribution
-
-This project was developed collaboratively by:
-
-- [Ioannis Litsos (@johnskop7)](https://github.com/johnskop7)
-- [Emmanouil Emmanouilidis (@emsquared2)](https://github.com/emsquared2)
-
-The course required a **single shared source-code submission** but a **separate technical report for each student**, because several experiment parameters depended on each student's assigned values.
-
-The original combined MATLAB submission is preserved as [telecom_final.m](telecom_final.m). Inside that file, the two implementations are explicitly separated by author.
-
-For easier portfolio review and execution, Ioannis Litsos's section has also been extracted into:
-
-[src/ioannis_litsos_implementation.m](src/ioannis_litsos_implementation.m)
-
-This extraction preserves the original numerical methods and experiment logic while only adjusting repository-relative input/output paths.
-
-## Reports
-
-- **Ioannis Litsos:** [Docs/ioannis-litsos-report.pdf](Docs/ioannis-litsos-report.pdf)
-- **Emmanouil Emmanouilidis:** [Docs/telecom - report.pdf](Docs/telecom%20-%20report.pdf)
-- **Original course assignment:** [Docs/Intro_Telco_Lab_2022.pdf](Docs/Intro_Telco_Lab_2022.pdf)
-
-The two reports correspond to the two individual student submissions and therefore contain parameter-specific results and discussion.
-
-## Ioannis Litsos — Implementation Highlights
-
-The portfolio-friendly script includes my parameter-specific implementation of all five project sections:
-
-- sampling and FFT analysis
-- uniform quantization and Gray coding
-- Polar RZ line coding
-- BPSK, QPSK, 8-PSK, and B-PAM modulation
-- AWGN simulation
-- theoretical and empirical BER evaluation
-- QPSK text transmission and reconstruction
-- QPSK audio transmission and reconstruction
-
-My reconstructed outputs are stored separately under [Output/Ioannis/](Output/Ioannis/).
-
-## Repository Structure
-
-~~~text
+```text
 digital-communications-matlab/
-├── README.md
-├── telecom_final.m
+├── run_starlink_sim.m                 % Configurable learning script (edit parameters & Run)
+├── launch_starlink_ui.m               % 3-Tab Interactive MATLAB Studio (dropdowns, sliders, tables)
 ├── src/
-│   └── ioannis_litsos_implementation.m
-├── Docs/
-│   ├── Intro_Telco_Lab_2022.pdf
-│   ├── ioannis-litsos-report.pdf
-│   └── telecom - report.pdf
+│   ├── ioannis_litsos_implementation.m
+│   └── starlink/
+│       ├── starlink_default_config.m  % Configuration & validation
+│       ├── starlink_modem.m           % 12-scheme PSK/QAM/APSK/PAM modulator, LLR & theory engine
+│       ├── starlink_link_budget.m     % LEO elevation, FSPL, atmospheric loss, SNR, throughput & Shannon limit
+│       ├── starlink_ldpc_init.m       % Cached DVB-S2 LDPC encoder/decoder setup
+│       ├── starlink_source_encode.m   % Image / Sound / Text / Video -> bit stream
+│       ├── starlink_source_decode.m   % Bit stream -> reconstructed payload + PSNR / Audio SNR / CER
+│       ├── starlink_transceive.m      % LDPC -> Modulation -> RRC TX -> Channel -> RRC RX -> Eye, PSD, EVM & LLRs
+│       ├── starlink_simulate.m        % Single run + Distance/Noise sweeps + All-Modulation comparison + ACM
+│       └── starlink_plot_results.m    % Generates Eye Diagram, BER+SNR, Modulation Comparison, Spectrum & Payload figures
 ├── Input/
-│   ├── rice_odd.txt
-│   └── soundfile1_lab2.wav
-└── Output/
-    ├── ... original collaborator outputs ...
-    └── Ioannis/
-        ├── demod_text_5db.txt
-        ├── demod_text_15db.txt
-        ├── demod_sound_4dB.wav
-        └── demod_sound_14dB.wav
-~~~
+│   ├── sample_image.png               % Default 160x120 RGB sample image
+│   ├── soundfile1_lab2.wav            % Default 44.1 kHz audio clip
+│   ├── rice_odd.txt                   % Default ASCII text file
+│   └── sample_video.mp4               % Default 18-frame LEO satellite video clip
+├── Output/
+│   └── Starlink/                      % Saved PNG plots, simulation report, and reconstructed outputs
+└── tests/
+    └── verify_starlink_model.m        % Automated verification suite
+```
 
-## Running My Implementation
+---
 
-### Requirements
+## Quick Start (MATLAB R2024a)
 
-- MATLAB
-- Communications Toolbox
-- Signal Processing Toolbox
+Requires **MATLAB** with **Communications Toolbox**, **Signal Processing Toolbox**, and **Image Processing Toolbox**.
 
-From the repository root, run:
+### Option 1: Interactive Learning Dashboard (Recommended)
+```matlab
+launch_starlink_ui
+```
+Use the dropdowns to choose **Input Modality** (`image`, `sound`, `text`, `video`) and **Modulation Scheme** (all 12 PSK/QAM/APSK/PAM orders), slide **Satellite Distance (km)** and **Excess Noise Penalty (dB)**, and switch tabs across:
+1. **Live Link Overview**: Eye Diagram, Dual-Axis BER & SNR vs Distance, Constellation, and Reconstructed Payload.
+2. **Modulation Order Comparison**: Coded BER vs SNR curves, Throughput vs BER bars, and a sortable comparison table with the **Starlink ACM Recommendation**.
+3. **RF Spectrum & Link Budget**: TX/RX RRC Power Spectral Density and complete dBW/dB link budget breakdown.
 
-~~~matlab
-run('src/ioannis_litsos_implementation.m')
-~~~
+### Option 2: Parameterized Script
+Open `run_starlink_sim.m`, configure `inputType`, `modulation`, `distance_km`, `noise_dB`, and `ldpcCodeRate`, then run:
+```matlab
+run_starlink_sim
+```
 
-The script reads the provided source files from Input/ and writes Ioannis's reconstructed text/audio outputs to Output/Ioannis/.
-
-## Notes
-
-This repository intentionally preserves the relationship to the original collaborative project. The portfolio-specific additions are documentation, privacy cleanup, Ioannis's individual report and outputs, and an extracted runnable copy of Ioannis's implementation.
-
-## Authors
-
-**Ioannis Litsos** — Electrical and Computer Engineering, NTUA  
-**Emmanouil Emmanouilidis** — Electrical and Computer Engineering, NTUA
+### Option 3: Automated Test Suite
+```matlab
+run('tests/verify_starlink_model.m')
+```
