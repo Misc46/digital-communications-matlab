@@ -1,0 +1,16 @@
+=== Starlink LEO Digital Communications Learning Model Report ===
+Timestamp           : 30-Nov-2026 10:13:02
+Input Type / Source : image (sample_image.png)
+Channel Coding      : LDPC (Rate 0.5000, 15 DVB-S2 frames)
+Modulation / Filter : QPSK (M=4, k=2) + RRC (alpha=0.25, sps=8)
+Throughput / Eff.   : 200.0 Mbps (0.80 bps/Hz, Shannon Cap 67.0 Mbps)
+Slant Distance      : 2100.0 km (Elevation 6.2 deg, BelowHorizon=0)
+Carrier / RF BW     : 11.70 GHz / 250.0 MHz (FSPL = 180.26 dB, Atm = 4.61 dB)
+Rx Power / Noise    : -122.87 dBW / +5.00 dB excess (N = -115.96 dBW)
+Link SNR (Es/N0)    : -6.90 dB | Measured Rx SNR : -6.91 dB | EVM : 221.45%
+Info Bit Eb/N0      : -6.90 dB | Channel Bit Eb/N0 : -9.91 dB
+Pre-FEC Raw BER     : 3.250175e-01 (315917 / 972000 bit errors)
+Theory Uncoded BER  : 3.257525e-01
+Post-FEC Output BER : 3.248633e-01 (149697 / 460800 bit errors, avg 25.0 iters)
+Eye Opening (1-sig) : 0.0% (Min Margin = -7.303)
+Source Fidelity     : PSNR = 9.5348 dB
